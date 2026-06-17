@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mil de Magia — Solicitud de cotización</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cinzel:wght@700;900&family=Montserrat:wght@600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.30.0/dist/tabler-icons.min.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#F0F4F8;
+  --surface:#FFFFFF;
+  --border:#D6E4F0;
+  --border-md:#B0CCDF;
+  --text:#0D1F2D;
+  --muted:#4A6572;
+  --hint:#8AAABB;
+  --accent:#0064B4;
+  --accent-dark:#004A87;
+  --accent-bg:#E6F0FA;
+  --accent-bd:#AACCE8;
+  --cyan:#008CC8;
+  --cyan-light:#E0F4FC;
+  --success:#1D7B4A;
+  --success-bg:#E8F5EE;
+  --success-bd:#A8D9BC;
+  --warning:#7A5000;
+  --warning-bg:#FFF8E6;
+  --warning-bd:#F5D98A;
+  --danger:#C04A20;
+  --danger-bg:#FDF0EB;
+  --danger-bd:#F5C0A0;
+  --req:#C04A20;
+  --r-sm:6px;
+  --r-md:10px;
+  --r-lg:14px;
+  --shadow:0 1px 4px rgba(0,64,140,.08),0 4px 20px rgba(0,64,140,.07);
+}
+
+body{font-family:'Inter',sans-serif;font-size:15px;background:var(--bg);color:var(--text);line-height:1.6}
+
+/* ── VIEWS ── */
+.view{display:none}
+.view.active{display:block}
+#view-login.active{display:flex}
+
+/* ══════════════════════════════════════
+   PUBLIC FORM VIEW
+══════════════════════════════════════ */
+#view-form{padding:0 0 4rem}
+.page-wrap{max-width:720px;margin:0 auto;padding:0 1rem}
+
+/* Brand header banner */
+.brand-banner{background:var(--accent);padding:0;margin-bottom:0;position:relative;overflow:hidden}
+.brand-banner::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--accent-dark) 0%,var(--accent) 55%,#0078C8 100%);opacity:1}
+.brand-banner::after{content:'';position:absolute;right:0;top:0;bottom:0;width:8px;background:repeating-linear-gradient(to bottom,var(--cyan) 0px,var(--cyan) 7px,transparent 7px,transparent 14px)}
+.brand-banner-inner{max-width:720px;margin:0 auto;padding:1.6rem 1.25rem;display:flex;align-items:center;gap:20px;position:relative;z-index:1}
+.brand-logo-mark{flex-shrink:0;width:56px;height:56px;position:relative}
+.brand-text-block{display:flex;flex-direction:column;gap:3px}
+.brand-name{font-family:'Cinzel',serif;font-size:24px;font-weight:900;color:#FFFFFF;line-height:1;letter-spacing:.06em;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.brand-name em{color:var(--cyan);font-style:normal}
+.brand-tagline{font-size:11px;font-weight:600;color:rgba(255,255,255,.65);letter-spacing:.18em;text-transform:uppercase;margin-top:1px}
+
+.form-intro{background:var(--accent-dark);padding:.75rem 1rem;margin-bottom:0}
+.form-intro-inner{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.form-intro p{font-size:13px;color:rgba(255,255,255,.85)}
+.form-intro-badge{font-size:11px;font-weight:600;background:var(--cyan);color:#fff;padding:3px 10px;border-radius:20px;white-space:nowrap;letter-spacing:.04em}
+
+.form-cards-wrap{padding:1.5rem 1rem 0}
+
+.header{margin-bottom:2rem}
+.header-eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+.header h1{font-size:26px;font-weight:600;line-height:1.25;margin-bottom:8px}
+.header p{font-size:14px;color:var(--muted)}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:2rem;margin-bottom:1.25rem;border-top:3px solid var(--accent)}
+.card:first-child{border-top-color:var(--cyan)}
+
+.section-label{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem;padding-bottom:.6rem;border-bottom:1px solid var(--border)}
+.section-label i{font-size:15px;color:var(--accent)}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:540px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.field:last-child,.field.no-mb{margin-bottom:0}
+label{font-size:13px;font-weight:500;color:var(--text)}
+label .req{color:var(--req);margin-left:2px}
+.hint{font-size:12px;color:var(--hint);margin-top:3px}
+
+input[type="text"],input[type="email"],input[type="tel"],input[type="number"],input[type="date"],select,textarea{
+  width:100%;padding:9px 12px;border:1px solid var(--border-md);border-radius:var(--r-sm);
+  font-family:inherit;font-size:14px;color:var(--text);background:#FFF;
+  transition:border-color .15s,box-shadow .15s;appearance:none;-webkit-appearance:none;outline:none
+}
+input.invalid,select.invalid,textarea.invalid{border-color:var(--danger)!important;box-shadow:0 0 0 3px rgba(192,74,32,.12)!important}
+input::placeholder,textarea::placeholder{color:var(--hint)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,100,180,.12)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B6760' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:34px}
+textarea{resize:vertical;min-height:78px;line-height:1.5}
+
+/* Viajeros */
+.viajeros-box{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px}
+.viajero-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+.viajero-row+.viajero-row{border-top:1px solid var(--border)}
+.viajero-info{display:flex;flex-direction:column}
+.viajero-name{font-size:14px;font-weight:500}
+.viajero-sub{font-size:12px;color:var(--hint)}
+.counter{display:flex;align-items:center;gap:10px}
+.counter-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--border-md);background:#FFF;cursor:pointer;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;color:var(--text);transition:background .1s,border-color .1s}
+.counter-btn:hover{background:var(--accent-bg);border-color:var(--accent-bd)}
+.counter-val{font-size:16px;font-weight:600;min-width:22px;text-align:center}
+
+.edades-wrap{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.edades-label{font-size:13px;color:var(--muted);margin-bottom:8px}
+.edades-fields{display:flex;gap:8px;flex-wrap:wrap}
+.edad-input{width:72px!important;text-align:center;padding:7px 8px!important}
+
+/* Pills */
+.pill-group{display:flex;flex-wrap:wrap;gap:7px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border:1px solid var(--border-md);border-radius:20px;font-size:13px;color:var(--muted);cursor:pointer;transition:background .12s,border-color .12s,color .12s;user-select:none}
+.pill i{font-size:14px}
+.pill:hover{border-color:var(--accent-bd);color:var(--accent);background:var(--accent-bg)}
+.pill.on{background:var(--accent);border-color:var(--accent-dark);color:#FFFFFF;font-weight:500}
+.pill.on i{color:#FFFFFF}
+
+.info-note{display:flex;align-items:flex-start;gap:10px;background:var(--accent-bg);border:1px solid var(--accent-bd);border-left:4px solid var(--accent);border-radius:var(--r-md);padding:12px 14px;font-size:13px;color:var(--muted);margin-top:1.5rem}
+.info-note i{font-size:16px;color:var(--accent);flex-shrink:0;margin-top:1px}
+
+.submit-row{display:flex;justify-content:flex-end;margin-top:1.75rem}
+.btn-submit{display:inline-flex;align-items:center;gap:8px;padding:12px 32px;background:var(--accent);color:#FFF;border:none;border-radius:var(--r-md);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,transform .1s;letter-spacing:.02em}
+.btn-submit:hover{background:var(--accent-dark)}
+.btn-submit:active{transform:scale(.98)}
+.btn-submit i{font-size:16px}
+
+/* Fecha range sync indicator */
+.date-hint{font-size:12px;color:var(--accent);margin-top:4px;min-height:16px}
+
+/* Success */
+.success-screen{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:3rem 2rem;text-align:center;border-top:4px solid var(--accent)}
+.success-screen i.big{font-size:48px;color:var(--success)}
+.success-screen h2{font-size:20px;font-weight:600;margin:14px 0 8px}
+.success-screen p{font-size:14px;color:var(--muted);max-width:380px;margin:0 auto 1.5rem}
+.folio-tag{display:inline-block;background:var(--success-bg);border:1px solid var(--success-bd);border-radius:var(--r-sm);padding:6px 16px;font-size:14px;font-weight:600;color:var(--success);letter-spacing:.04em}
+.btn-new{display:inline-flex;align-items:center;gap:7px;margin-top:1.5rem;padding:9px 22px;border:1px solid var(--border-md);border-radius:var(--r-md);background:#FFF;font-family:inherit;font-size:14px;cursor:pointer;color:var(--muted);transition:background .12s}
+.btn-new:hover{background:var(--bg)}
+
+/* ══════════════════════════════════════
+   ADMIN LOGIN VIEW
+══════════════════════════════════════ */
+#view-login{min-height:100vh;display:none;align-items:center;justify-content:center;padding:2rem;background:var(--accent)}
+#view-login.active{display:flex}
+.login-box{background:var(--surface);border-radius:var(--r-lg);box-shadow:0 8px 40px rgba(0,64,140,.25);padding:2.5rem 2rem;width:100%;max-width:380px}
+.login-logo-area{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.login-box h2{font-size:17px;font-weight:600;margin-bottom:4px;color:var(--text)}
+.login-box>p{font-size:13px;color:var(--muted);margin-bottom:1.75rem}
+.login-field{display:flex;flex-direction:column;gap:5px;margin-bottom:16px}
+.login-field label{font-size:13px;font-weight:500}
+.login-error{font-size:13px;color:var(--danger);margin-bottom:12px;min-height:18px}
+.btn-login{width:100%;padding:10px;background:var(--accent);color:#FFF;border:none;border-radius:var(--r-md);font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:opacity .15s}
+.btn-login:hover{opacity:.88}
+.pass-wrap{position:relative}
+.pass-wrap input{padding-right:38px}
+.btn-toggle-pass{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--hint);padding:4px;display:flex;align-items:center;font-size:16px;transition:color .15s}
+.btn-toggle-pass:hover{color:var(--muted)}
+
+/* ══════════════════════════════════════
+   ADMIN DASHBOARD
+══════════════════════════════════════ */
+#view-admin{min-height:100vh;display:none;flex-direction:column}
+#view-admin.active{display:flex}
+
+.admin-topbar{background:var(--accent);border-bottom:none;padding:0 1.5rem;height:56px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.admin-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#FFFFFF}
+.admin-brand i{font-size:20px;color:var(--cyan)}
+.admin-brand span.sep{color:rgba(255,255,255,.3);margin:0 6px}
+.admin-brand span.sub{font-weight:400;color:rgba(255,255,255,.75);font-size:14px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.btn-logout{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid rgba(255,255,255,.3);border-radius:var(--r-sm);background:transparent;font-family:inherit;font-size:13px;color:rgba(255,255,255,.85);cursor:pointer;transition:background .12s}
+.btn-logout:hover{background:rgba(255,255,255,.15)}
+.btn-back-list{display:none;align-items:center;gap:6px;padding:6px 12px;border:1px solid rgba(255,255,255,.3);border-radius:var(--r-sm);background:transparent;font-family:inherit;font-size:13px;color:rgba(255,255,255,.85);cursor:pointer;transition:background .12s}
+.btn-back-list:hover{background:rgba(255,255,255,.15)}
+.btn-back-list.visible{display:inline-flex}
+
+/* Admin body */
+.admin-body{flex:1;overflow-y:auto;padding:1.5rem}
+
+/* Summary stats */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:1.5rem}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px}
+.stat-label{font-size:12px;color:var(--muted);margin-bottom:4px}
+.stat-val{font-size:24px;font-weight:600;color:var(--text);line-height:1}
+.stat-val.s-pend{color:var(--warning)}
+.stat-val.s-proc{color:var(--accent)}
+.stat-val.s-done{color:var(--success)}
+
+/* Filters */
+.list-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:1rem;flex-wrap:wrap}
+.search-box{position:relative;flex:1;min-width:180px}
+.search-box i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--hint)}
+.search-box input{padding-left:32px}
+.filter-select{padding:8px 32px 8px 12px;border:1px solid var(--border-md);border-radius:var(--r-sm);font-family:inherit;font-size:13px;color:var(--text);background:#FFF;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B6760' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;cursor:pointer;outline:none}
+.filter-select:focus{border-color:var(--accent)}
+
+/* Table */
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{background:var(--bg);padding:10px 14px;text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)}
+tbody tr{border-bottom:1px solid var(--border);cursor:pointer;transition:background .1s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--accent-bg)}
+tbody td{padding:11px 14px;vertical-align:middle;color:var(--text)}
+.td-folio{font-weight:600;color:var(--accent);font-family:monospace;font-size:12px}
+.td-nombre{font-weight:500}
+.td-destino{color:var(--muted)}
+.td-fecha{color:var(--muted);white-space:nowrap}
+.td-accion{text-align:right}
+
+/* Status badges */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500;white-space:nowrap}
+.badge-pending{background:var(--warning-bg);color:var(--warning);border:1px solid var(--warning-bd)}
+.badge-process{background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent-bd)}
+.badge-quoted{background:#EDE9FE;color:#5B21B6;border:1px solid #C4B5FD}
+.badge-done{background:var(--success-bg);color:var(--success);border:1px solid var(--success-bd)}
+.badge-cancel{background:#F3F4F6;color:#6B7280;border:1px solid #D1D5DB}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--muted)}
+.empty-state i{font-size:40px;color:var(--border-md);display:block;margin-bottom:10px}
+.empty-state p{font-size:14px}
+
+/* ══════════════════════════════════════
+   ADMIN DETAIL VIEW
+══════════════════════════════════════ */
+.detail-wrap{max-width:820px}
+.detail-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.detail-meta h2{font-size:20px;font-weight:600;margin-bottom:4px}
+.detail-meta p{font-size:13px;color:var(--muted)}
+.detail-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.status-select{padding:7px 32px 7px 12px;border:1px solid var(--border-md);border-radius:var(--r-sm);font-family:inherit;font-size:13px;color:var(--text);background:#FFF;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B6760' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;cursor:pointer;outline:none}
+.status-select:focus{border-color:var(--accent)}
+.btn-save-status{padding:7px 18px;background:var(--accent);color:#FFF;border:none;border-radius:var(--r-sm);font-family:inherit;font-size:13px;cursor:pointer;transition:opacity .15s;display:flex;align-items:center;gap:5px}
+.btn-save-status:hover{opacity:.88}
+
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+@media(max-width:600px){.detail-grid{grid-template-columns:1fr}}
+.detail-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.25rem}
+.detail-card.full{grid-column:1/-1}
+.detail-card-title{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:7px}
+.detail-card-title i{font-size:14px;color:var(--accent)}
+.drow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px}
+.drow:last-child{border-bottom:none}
+.dkey{color:var(--muted);flex-shrink:0;min-width:120px}
+.dval{color:var(--text);text-align:right;word-break:break-word}
+.pills-display{display:flex;flex-wrap:wrap;gap:5px}
+.pill-sm{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid var(--accent-bd);border-radius:20px;font-size:12px;color:var(--accent);background:var(--accent-bg)}
+
+/* Notes */
+.notes-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.25rem;margin-top:1rem}
+.notes-title{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:7px}
+.notes-title i{font-size:14px;color:var(--accent)}
+.note-list{list-style:none;margin-bottom:1rem}
+.note-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.note-item:last-child{border-bottom:none}
+.note-avatar{width:30px;height:30px;border-radius:50%;background:var(--accent-bg);border:1px solid var(--accent-bd);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:600;color:var(--accent)}
+.note-body{flex:1}
+.note-meta{font-size:11px;color:var(--hint);margin-bottom:3px}
+.note-text{color:var(--text);line-height:1.5}
+.no-notes{font-size:13px;color:var(--hint);padding:8px 0}
+.note-form{display:flex;gap:8px;align-items:flex-end}
+.note-form textarea{flex:1;min-height:60px;font-size:13px}
+.btn-add-note{padding:9px 16px;background:var(--accent);color:#FFF;border:none;border-radius:var(--r-sm);font-family:inherit;font-size:13px;cursor:pointer;white-space:nowrap;align-self:flex-end;display:flex;align-items:center;gap:5px}
+.btn-add-note:hover{opacity:.88}
+
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--text);color:#FFF;padding:10px 18px;border-radius:var(--r-md);font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:999;display:flex;align-items:center;gap:7px}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     VIEW 1: FORMULARIO PÚBLICO
+════════════════════════════════════════════ -->
+<div id="view-form" class="view active">
+
+  <!-- Brand banner -->
+  <div class="brand-banner">
+    <div class="brand-banner-inner">
+
+      <!-- Logo mark: wand + star -->
+      <div class="brand-logo-mark" aria-hidden="true">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer glow ring -->
+          <circle cx="28" cy="28" r="27" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+          <!-- Magic star burst (top-right) -->
+          <path d="M40 10 L41.2 14.8 L46 16 L41.2 17.2 L40 22 L38.8 17.2 L34 16 L38.8 14.8 Z" fill="#008CC8"/>
+          <!-- Smaller star -->
+          <path d="M44 24 L44.8 26.8 L47.6 27.6 L44.8 28.4 L44 31.2 L43.2 28.4 L40.4 27.6 L43.2 26.8 Z" fill="rgba(255,255,255,0.55)"/>
+          <!-- Magic wand body (diagonal) -->
+          <rect x="12" y="31" width="22" height="4.5" rx="2.25" transform="rotate(-45 12 31)" fill="white" opacity="0.92"/>
+          <!-- Wand tip star -->
+          <path d="M18 18 L19 21.5 L22.5 22.5 L19 23.5 L18 27 L17 23.5 L13.5 22.5 L17 21.5 Z" fill="var(--cyan)"/>
+          <!-- Sparkle dots -->
+          <circle cx="36" cy="36" r="1.8" fill="rgba(255,255,255,0.45)"/>
+          <circle cx="30" cy="42" r="1.2" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="42" cy="40" r="1" fill="rgba(255,255,255,0.35)"/>
+        </svg>
+      </div>
+
+      <div class="brand-text-block">
+        <div class="brand-name">MIL <em>DE</em> MAGIA</div>
+        <div class="brand-tagline">Aventúrate hoy</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Form intro strip -->
+  <div class="form-intro">
+    <div class="form-intro-inner">
+      <p>Cuéntanos sobre tu viaje ideal y te enviamos una propuesta personalizada.</p>
+      <span class="form-intro-badge">Respuesta en menos de 24 h</span>
+    </div>
+  </div>
+
+  <div class="page-wrap">
+    <div class="form-cards-wrap">
+    <div id="form-body">
+      <div style="padding:1.5rem 0 .25rem">
+        <h1 style="font-size:22px;font-weight:700;color:var(--accent);margin-bottom:4px">Solicitud de cotización</h1>
+        <p style="font-size:14px;color:var(--muted)">Completa el formulario y un agente preparará tu propuesta personalizada.</p>
+      </div>
+
+      <!-- 1. Contacto -->
+      <div class="card">
+        <div class="section-label"><i class="ti ti-user" aria-hidden="true"></i> Datos de contacto</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="nombre">Nombre completo <span class="req">*</span></label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. María García López" autocomplete="name"/>
+          </div>
+          <div class="field">
+            <label for="email">Correo electrónico <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" autocomplete="email"/>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field no-mb">
+            <label for="tel">Teléfono / WhatsApp</label>
+            <input type="tel" id="tel" name="tel" placeholder="+52 55 1234 5678" autocomplete="tel"/>
+          </div>
+          <div class="field no-mb">
+            <label for="origen">Ciudad de origen <span class="req">*</span></label>
+            <input type="text" id="origen" name="origen" placeholder="Ciudad desde donde viajas"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Viajeros -->
+      <div class="card">
+        <div class="section-label"><i class="ti ti-users" aria-hidden="true"></i> Viajeros</div>
+        <div class="viajeros-box">
+          <div class="viajero-row">
+            <div class="viajero-info">
+              <span class="viajero-name">Adultos</span>
+              <span class="viajero-sub">18 años o más</span>
+            </div>
+            <div class="counter">
+              <button type="button" class="counter-btn" onclick="change('adultos',-1)" aria-label="Reducir adultos">−</button>
+              <span class="counter-val" id="val-adultos">2</span>
+              <button type="button" class="counter-btn" onclick="change('adultos',1)" aria-label="Aumentar adultos">+</button>
+            </div>
+          </div>
+          <div class="viajero-row">
+            <div class="viajero-info">
+              <span class="viajero-name">Niños</span>
+              <span class="viajero-sub">0 a 17 años</span>
+            </div>
+            <div class="counter">
+              <button type="button" class="counter-btn" onclick="change('ninos',-1)" aria-label="Reducir niños">−</button>
+              <span class="counter-val" id="val-ninos">0</span>
+              <button type="button" class="counter-btn" onclick="change('ninos',1)" aria-label="Aumentar niños">+</button>
+            </div>
+          </div>
+          <div class="edades-wrap" id="edades-wrap">
+            <p class="edades-label">Indica la edad de cada niño al momento del viaje:</p>
+            <div class="edades-fields" id="edades-fields"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Destino y fechas -->
+      <div class="card">
+        <div class="section-label"><i class="ti ti-map-pin" aria-hidden="true"></i> Destino y fechas</div>
+        <div class="field">
+          <label for="destino">Destino(s) deseado(s) <span class="req">*</span></label>
+          <input type="text" id="destino" name="destino" placeholder="Ej. París, Roma, o 'aún no lo sé — sorpréndeme'"/>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="flex">Flexibilidad de fechas <span class="req">*</span></label>
+            <select id="flex" name="flex" onchange="onFlexChange()">
+              <option value="">Selecciona</option>
+              <option>Fechas exactas</option>
+              <option>Aproximadas (±7 días)</option>
+              <option>Muy flexible</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fecha-salida">Fecha de salida <span class="req fecha-req" id="req-salida" style="display:none">*</span></label>
+            <input type="date" id="fecha-salida" name="fecha_salida" onchange="syncFechas()"/>
+            <p class="date-hint" id="hint-salida"></p>
+          </div>
+          <div class="field">
+            <label for="fecha-regreso">Fecha de regreso <span class="req fecha-req" id="req-regreso" style="display:none">*</span></label>
+            <input type="date" id="fecha-regreso" name="fecha_regreso" onchange="syncFechas()"/>
+            <p class="date-hint" id="hint-regreso"></p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field no-mb">
+            <label for="noches">Número de noches <span class="req">*</span></label>
+            <input type="number" id="noches" name="noches" min="1" max="365" placeholder="Ej. 7" onchange="syncFechas()"/>
+          </div>
+          <div class="field no-mb">
+            <label for="temporada">Temporada preferida</label>
+            <select id="temporada" name="temporada">
+              <option value="">Sin preferencia</option>
+              <option>Semana Santa</option>
+              <option>Verano (jul–ago)</option>
+              <option>Vacaciones de invierno (dic)</option>
+              <option>Puente / fecha específica</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Tipo de viaje -->
+      <div class="card">
+        <div class="section-label"><i class="ti ti-compass" aria-hidden="true"></i> Tipo de viaje <span style="font-size:11px;color:var(--hint);font-weight:400;text-transform:none;letter-spacing:0;margin-left:4px">(selecciona uno)</span></div>
+        <div class="pill-group" id="tipo-grupo" role="group" aria-label="Tipo de viaje">
+          <span class="pill" tabindex="0" data-group="tipo" onclick="togglePill(this,'tipo',true)"><i class="ti ti-mountain" aria-hidden="true"></i> Aventura y naturaleza</span>
+          <span class="pill" tabindex="0" data-group="tipo" onclick="togglePill(this,'tipo',true)"><i class="ti ti-beach" aria-hidden="true"></i> Playa y relax</span>
+          <span class="pill" tabindex="0" data-group="tipo" onclick="togglePill(this,'tipo',true)"><i class="ti ti-building" aria-hidden="true"></i> Cultural e histórico</span>
+          <span class="pill" tabindex="0" data-group="tipo" onclick="togglePill(this,'tipo',true)"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i> Gastronómico</span>
+          <span class="pill" tabindex="0" data-group="tipo" onclick="togglePill(this,'tipo',true)"><i class="ti ti-heart" aria-hidden="true"></i> Luna de miel / romántico</span>
+          <span class="pill" tabindex="0" data-group="tipo" onclick="togglePill(this,'tipo',true)"><i class="ti ti-users" aria-hidden="true"></i> Familiar</span>
+          <span class="pill" tabindex="0" data-group="tipo" onclick="togglePill(this,'tipo',true)"><i class="ti ti-ship" aria-hidden="true"></i> Crucero</span>
+          <span class="pill" tabindex="0" data-group="tipo" onclick="togglePill(this,'tipo',true)"><i class="ti ti-dots" aria-hidden="true"></i> Otro</span>
+        </div>
+      </div>
+
+      <!-- 5. Servicios -->
+      <div class="card">
+        <div class="section-label"><i class="ti ti-list-check" aria-hidden="true"></i> Servicios requeridos <span style="font-size:11px;color:var(--hint);font-weight:400;text-transform:none;letter-spacing:0;margin-left:4px">(selecciona todos los que necesites)</span></div>
+        <div class="pill-group" id="svc-grupo" role="group" aria-label="Servicios requeridos">
+          <span class="pill" tabindex="0" onclick="togglePill(this)"><i class="ti ti-building-skyscraper" aria-hidden="true"></i> Hotel</span>
+          <span class="pill" tabindex="0" onclick="togglePill(this)"><i class="ti ti-car" aria-hidden="true"></i> Traslados</span>
+          <span class="pill" tabindex="0" onclick="togglePill(this)"><i class="ti ti-map-pin" aria-hidden="true"></i> Tours / excursiones</span>
+          <span class="pill" tabindex="0" onclick="togglePill(this)"><i class="ti ti-shield-check" aria-hidden="true"></i> Seguro de viaje</span>
+          <span class="pill" tabindex="0" onclick="togglePill(this)"><i class="ti ti-ticket" aria-hidden="true"></i> Entradas / atracciones</span>
+          <span class="pill" tabindex="0" onclick="togglePill(this)"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i> Alimentación incluida</span>
+        </div>
+      </div>
+
+      <!-- 6. Hospedaje -->
+      <div class="card">
+        <div class="section-label"><i class="ti ti-building-skyscraper" aria-hidden="true"></i> Preferencias de hospedaje</div>
+        <div class="grid-2">
+          <div class="field no-mb">
+            <label for="hotel-cat">Categoría del hotel</label>
+            <select id="hotel-cat" name="hotel_cat">
+              <option value="">Sin preferencia</option>
+              <option>3 estrellas (económico)</option>
+              <option>4 estrellas (intermedio)</option>
+              <option>5 estrellas (lujo)</option>
+              <option>Boutique / diseño</option>
+              <option>Todo incluido</option>
+              <option>Apartamento / villa</option>
+            </select>
+          </div>
+          <div class="field no-mb">
+            <label for="hotel-hab">Tipo de habitación</label>
+            <select id="hotel-hab" name="hotel_hab">
+              <option value="">Sin preferencia</option>
+              <option>Habitación estándar doble</option>
+              <option>Suite</option>
+              <option>Varias habitaciones conectadas</option>
+              <option>Habitaciones separadas</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Presupuesto -->
+      <div class="card">
+        <div class="section-label"><i class="ti ti-currency-dollar" aria-hidden="true"></i> Presupuesto</div>
+        <div class="grid-3">
+          <div class="field no-mb">
+            <label for="presupuesto-rango">Rango de presupuesto por persona</label>
+            <select id="presupuesto-rango" name="presupuesto_rango">
+              <option value="">Sin definir</option>
+              <option>Menos de $500 USD</option>
+              <option>$500 – $1,000 USD</option>
+              <option>$1,000 – $2,500 USD</option>
+              <option>$2,500 – $5,000 USD</option>
+              <option>$5,000 – $10,000 USD</option>
+              <option>Más de $10,000 USD</option>
+            </select>
+            <p class="hint">Si tienes un número exacto, ingrésalo abajo.</p>
+          </div>
+          <div class="field no-mb">
+            <label for="presupuesto">Monto aproximado total (opcional)</label>
+            <input type="text" id="presupuesto" name="presupuesto" placeholder="Ej. $6,000 USD total"/>
+          </div>
+          <div class="field no-mb">
+            <label for="prioridad">Prioridad al cotizar</label>
+            <select id="prioridad" name="prioridad">
+              <option value="">Selecciona</option>
+              <option>Mejor precio posible</option>
+              <option>Equilibrio calidad-precio</option>
+              <option>Calidad y experiencia ante todo</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Necesidades especiales -->
+      <div class="card">
+        <div class="section-label"><i class="ti ti-accessible" aria-hidden="true"></i> Necesidades especiales</div>
+        <div class="field no-mb">
+          <label for="especiales">Alergias, movilidad, dietas u otras consideraciones</label>
+          <textarea id="especiales" name="especiales" placeholder="Ej. vegetariano, silla de ruedas, alergia a mariscos, vértigo en vuelos largos…"></textarea>
+        </div>
+      </div>
+
+      <!-- 9. Referencias -->
+      <div class="card">
+        <div class="section-label"><i class="ti ti-star" aria-hidden="true"></i> Experiencias previas</div>
+        <div class="field no-mb">
+          <label for="refs">¿Has viajado antes con nosotros o tienes algún viaje de referencia?</label>
+          <textarea id="refs" name="refs" placeholder="Ej. el verano pasado fui a Cancún todo incluido y me encantó ese ritmo, pero ahora quiero algo más cultural…"></textarea>
+        </div>
+      </div>
+
+      <!-- 10. Notas adicionales -->
+      <div class="card">
+        <div class="section-label"><i class="ti ti-notes" aria-hidden="true"></i> Comentarios adicionales</div>
+        <div class="field no-mb">
+          <label for="notas">¿Algo más que debamos saber para personalizar tu propuesta?</label>
+          <textarea id="notas" name="notas" placeholder="Fechas importantes (cumpleaños, aniversario), cosas que definitivamente NO quieres, sorpresas especiales…"></textarea>
+        </div>
+      </div>
+
+      <div class="info-note">
+        <i class="ti ti-info-circle" aria-hidden="true"></i>
+        <span>Los campos marcados con <strong style="color:var(--req)">*</strong> son obligatorios. Tu información es confidencial y únicamente se utiliza para preparar tu cotización personalizada.</span>
+      </div>
+
+      <div class="submit-row">
+        <button type="button" class="btn-submit" onclick="enviar()">
+          <i class="ti ti-send" aria-hidden="true"></i> Enviar solicitud
+        </button>
+      </div>
+
+    </div><!-- /#form-body -->
+
+    <!-- Success -->
+    <div class="success-screen" id="success-screen">
+      <i class="ti ti-circle-check big" aria-hidden="true"></i>
+      <h2>¡Solicitud recibida!</h2>
+      <p>En las próximas 24 horas un agente se pondrá en contacto contigo con tu cotización personalizada.</p>
+      <div id="folio-display"></div>
+      <br/>
+      <button class="btn-new" onclick="resetForm()">
+        <i class="ti ti-plus" aria-hidden="true"></i> Nueva solicitud
+      </button>
+    </div>
+    </div><!-- /.form-cards-wrap -->
+  </div><!-- /.page-wrap -->
+</div>
+
+<!-- ═══════════════════════════════════════════
+     VIEW 2: ADMIN LOGIN
+════════════════════════════════════════════ -->
+<div id="view-login" class="view">
+  <div class="login-box">
+    <div class="login-logo-area">
+      <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="28" cy="28" r="27" fill="var(--accent)" stroke="var(--border)" stroke-width="1"/>
+        <path d="M40 10 L41.2 14.8 L46 16 L41.2 17.2 L40 22 L38.8 17.2 L34 16 L38.8 14.8 Z" fill="#008CC8"/>
+        <path d="M44 24 L44.8 26.8 L47.6 27.6 L44.8 28.4 L44 31.2 L43.2 28.4 L40.4 27.6 L43.2 26.8 Z" fill="rgba(255,255,255,0.55)"/>
+        <rect x="12" y="31" width="22" height="4.5" rx="2.25" transform="rotate(-45 12 31)" fill="white" opacity="0.92"/>
+        <path d="M18 18 L19 21.5 L22.5 22.5 L19 23.5 L18 27 L17 23.5 L13.5 22.5 L17 21.5 Z" fill="#008CC8"/>
+        <circle cx="36" cy="36" r="1.8" fill="rgba(255,255,255,0.4)"/>
+      </svg>
+      <div>
+        <div style="font-family:'Cinzel',serif;font-size:15px;font-weight:900;color:var(--accent);line-height:1;letter-spacing:.06em">MIL <span style="color:var(--cyan)">DE</span> MAGIA</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.05em">Panel de administración</div>
+      </div>
+    </div>
+    <h2>Iniciar sesión</h2>
+    <p>Accede con tus credenciales para gestionar las solicitudes.</p>
+    <div class="login-field">
+      <label for="admin-user">Usuario</label>
+      <input type="text" id="admin-user" placeholder="Ingresa tu usuario" autocomplete="username"/>
+    </div>
+    <div class="login-field">
+      <label for="admin-pass">Contraseña</label>
+      <div class="pass-wrap">
+        <input type="password" id="admin-pass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+        <button type="button" class="btn-toggle-pass" onclick="togglePass()" id="btn-toggle-pass" aria-label="Mostrar contraseña">
+          <i class="ti ti-eye" id="pass-eye" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <p class="login-error" id="login-error"></p>
+    <button class="btn-login" onclick="doLogin()">Entrar</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     VIEW 3: ADMIN DASHBOARD
+════════════════════════════════════════════ -->
+<div id="view-admin" class="view">
+  <div class="admin-topbar">
+    <div class="admin-brand">
+      <svg width="26" height="26" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M40 10 L41.2 14.8 L46 16 L41.2 17.2 L40 22 L38.8 17.2 L34 16 L38.8 14.8 Z" fill="#008CC8"/>
+        <rect x="12" y="31" width="22" height="4.5" rx="2.25" transform="rotate(-45 12 31)" fill="white" opacity="0.9"/>
+        <path d="M18 18 L19 21.5 L22.5 22.5 L19 23.5 L18 27 L17 23.5 L13.5 22.5 L17 21.5 Z" fill="#008CC8"/>
+        <circle cx="36" cy="36" r="1.8" fill="rgba(255,255,255,0.5)"/>
+      </svg>
+      <span style="font-family:'Cinzel',serif;font-weight:900;letter-spacing:.06em;font-size:15px">MIL <span style="color:var(--cyan)">DE</span> MAGIA</span>
+      <span class="sep">|</span>
+      <span class="sub">Administración</span>
+    </div>
+    <div class="topbar-right">
+      <button class="btn-back-list" id="btn-back-list" onclick="showList()">
+        <i class="ti ti-arrow-left" aria-hidden="true"></i> Regresar a lista
+      </button>
+      <button class="btn-logout" onclick="doLogout()">
+        <i class="ti ti-logout" aria-hidden="true"></i> Cerrar sesión
+      </button>
+    </div>
+  </div>
+
+  <div class="admin-body" id="admin-body">
+    <!-- dynamically populated -->
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════
+   CONFIGURACIÓN — Supabase + EmailJS
+══════════════════════════════════════ */
+const CFG = {
+  supabase: {
+    url:         'https://igghtapbbgsokrkugtst.supabase.co',
+    publishable: 'sb_publishable_uXJLSHFINz5u2Cpn31U2KA_MtHGwwCV',
+  },
+  emailjs: {
+    serviceId:   'service_wfduaxi',
+    templateId:  'template_hmo5zbg',
+    publicKey:   'Qvmus3R8b4wDw-vFC',
+  },
+  admin: {
+    user: 'admin',
+    pass: 'agencia2025',
+  }
+};
+
+/* Inicializar EmailJS */
+emailjs.init(CFG.emailjs.publicKey);
+
+/* ══════════════════════════════════════
+   SUPABASE API — helpers
+══════════════════════════════════════ */
+function sbHeaders(){
+  return {
+    'Content-Type': 'application/json',
+    'apikey':       CFG.supabase.publishable,
+    'Prefer':       'return=representation',
+  };
+}
+
+/* INSERT — publishable key */
+async function sbInsert(row){
+  const res = await fetch(`${CFG.supabase.url}/rest/v1/solicitudes`, {
+    method:  'POST',
+    headers: sbHeaders(),
+    body:    JSON.stringify(row),
+  });
+  if(!res.ok){
+    const err = await res.json().catch(()=>({message:res.statusText}));
+    throw new Error(err.message || res.statusText);
+  }
+  return res.json();
+}
+
+/* SELECT — publishable key */
+async function sbSelect(filter=''){
+  const res = await fetch(
+    `${CFG.supabase.url}/rest/v1/solicitudes?order=created_at.desc${filter}`,
+    { headers: sbHeaders() }
+  );
+  if(!res.ok) throw new Error(res.statusText);
+  return res.json();
+}
+
+/* UPDATE — publishable key */
+async function sbUpdate(folio, patch){
+  const res = await fetch(
+    `${CFG.supabase.url}/rest/v1/solicitudes?folio=eq.${encodeURIComponent(folio)}`,
+    {
+      method:  'PATCH',
+      headers: sbHeaders(),
+      body:    JSON.stringify(patch),
+    }
+  );
+  if(!res.ok) throw new Error(res.statusText);
+  return res.json();
+}
+
+/* ══════════════════════════════════════
+   FOLIO
+══════════════════════════════════════ */
+function genFolio(){
+  const d = new Date();
+  return 'SOL-'
+    + d.getFullYear().toString().slice(-2)
+    + String(d.getMonth()+1).padStart(2,'0')
+    + String(d.getDate()).padStart(2,'0')
+    + '-' + Math.floor(1000+Math.random()*9000);
+}
+
+/* ══════════════════════════════════════
+   ROUTING
+══════════════════════════════════════ */
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* ══════════════════════════════════════
+   FORM LOGIC
+══════════════════════════════════════ */
+let adultos=2, ninos=0;
+
+function change(tipo,delta){
+  if(tipo==='adultos'){
+    adultos=Math.min(20,Math.max(1,adultos+delta));
+    document.getElementById('val-adultos').textContent=adultos;
+  } else {
+    ninos=Math.min(12,Math.max(0,ninos+delta));
+    document.getElementById('val-ninos').textContent=ninos;
+    renderEdades();
+  }
+}
+
+function renderEdades(){
+  const wrap=document.getElementById('edades-wrap');
+  const fields=document.getElementById('edades-fields');
+  if(ninos===0){wrap.style.display='none';return;}
+  wrap.style.display='block';
+  const vals=Array.from(fields.querySelectorAll('input')).map(i=>i.value);
+  fields.innerHTML='';
+  for(let i=0;i<ninos;i++){
+    const inp=document.createElement('input');
+    inp.type='number'; inp.min=0; inp.max=17;
+    inp.placeholder='Niño '+(i+1);
+    inp.value=vals[i]||'';
+    inp.className='edad-input';
+    inp.setAttribute('aria-label','Edad niño '+(i+1));
+    fields.appendChild(inp);
+  }
+}
+
+function syncFechas(){
+  const s=document.getElementById('fecha-salida').value;
+  const r=document.getElementById('fecha-regreso').value;
+  const n=parseInt(document.getElementById('noches').value)||0;
+  const hs=document.getElementById('hint-salida');
+  const hr=document.getElementById('hint-regreso');
+  hs.textContent=''; hr.textContent='';
+  if(s&&r){
+    const ds=new Date(s), dr=new Date(r);
+    if(dr<ds){hr.textContent='⚠ La fecha de regreso es anterior a la de salida';return;}
+    const diff=Math.round((dr-ds)/(1000*60*60*24));
+    document.getElementById('noches').value=diff;
+    hr.textContent=diff+' noche'+(diff!==1?'s':'');
+  } else if(s&&n>0){
+    const ds=new Date(s+'T00:00:00');
+    ds.setDate(ds.getDate()+n);
+    document.getElementById('fecha-regreso').value=
+      ds.getFullYear()+'-'+String(ds.getMonth()+1).padStart(2,'0')+'-'+String(ds.getDate()).padStart(2,'0');
+    hr.textContent='Calculado automáticamente';
+  } else if(r&&n>0){
+    const dr=new Date(r+'T00:00:00');
+    dr.setDate(dr.getDate()-n);
+    document.getElementById('fecha-salida').value=
+      dr.getFullYear()+'-'+String(dr.getMonth()+1).padStart(2,'0')+'-'+String(dr.getDate()).padStart(2,'0');
+    hs.textContent='Calculado automáticamente';
+  }
+}
+
+function togglePill(el,group,radio){
+  if(radio){
+    document.querySelectorAll('[data-group="'+group+'"]').forEach(p=>p.classList.remove('on'));
+    el.classList.add('on');
+  } else {
+    el.classList.toggle('on');
+  }
+}
+
+document.querySelectorAll('.pill').forEach(pill=>{
+  pill.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();pill.click();}
+  });
+});
+
+function markInvalid(id){
+  const el=document.getElementById(id);
+  el.classList.add('invalid');
+  el.addEventListener('input',()=>el.classList.remove('invalid'),{once:true});
+  el.addEventListener('change',()=>el.classList.remove('invalid'),{once:true});
+}
+
+function onFlexChange(){
+  const val=document.getElementById('flex').value;
+  const needsDates=(val==='Fechas exactas'||val==='Aproximadas (±7 días)');
+  document.getElementById('req-salida').style.display=needsDates?'inline':'none';
+  document.getElementById('req-regreso').style.display=needsDates?'inline':'none';
+  document.getElementById('fecha-salida').classList.remove('invalid');
+  document.getElementById('fecha-regreso').classList.remove('invalid');
+}
+
+function isValidEmail(v){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+}
+
+/* ══════════════════════════════════════
+   ENVIAR — Supabase INSERT + EmailJS
+══════════════════════════════════════ */
+async function enviar(){
+  /* — Validaciones — */
+  const required=[
+    {id:'nombre', label:'Nombre completo'},
+    {id:'email',  label:'Correo electrónico'},
+    {id:'origen', label:'Ciudad de origen'},
+    {id:'destino',label:'Destino'},
+    {id:'flex',   label:'Flexibilidad de fechas'},
+    {id:'noches', label:'Número de noches'},
+  ];
+  const missing=required.filter(f=>!document.getElementById(f.id).value.trim());
+  const emailVal=document.getElementById('email').value.trim();
+  const emailBad=emailVal&&!isValidEmail(emailVal);
+  const flexVal=document.getElementById('flex').value;
+  const s=document.getElementById('fecha-salida').value;
+  const r=document.getElementById('fecha-regreso').value;
+  const n=parseInt(document.getElementById('noches').value)||0;
+  let fechaError='', fechaMissing=[];
+  const fechasRequeridas=(flexVal==='Fechas exactas'||flexVal==='Aproximadas (±7 días)');
+  if(fechasRequeridas){ if(!s) fechaMissing.push('fecha-salida'); if(!r) fechaMissing.push('fecha-regreso'); }
+  if(s&&r){
+    const ds=new Date(s+'T00:00:00'), dr=new Date(r+'T00:00:00');
+    if(dr<ds) fechaError='La fecha de regreso es anterior a la de salida.';
+    else if(n>0){
+      const diff=Math.round((dr-ds)/(1000*60*60*24));
+      if(diff!==n) fechaError=`Las fechas corresponden a ${diff} noches, pero indicaste ${n}.`;
+    }
+  }
+  if(missing.length){ missing.forEach(f=>markInvalid(f.id)); document.getElementById(missing[0].id).focus(); showToast('Completa los campos obligatorios marcados','error'); return; }
+  if(emailBad){ markInvalid('email'); showToast('El formato del correo electrónico no es válido','error'); return; }
+  if(fechaMissing.length){ fechaMissing.forEach(id=>markInvalid(id)); document.getElementById(fechaMissing[0]).focus(); showToast('Con "'+flexVal+'" debes ingresar fecha de salida y regreso','error'); return; }
+  if(fechaError){ showToast(fechaError,'error'); return; }
+
+  /* — Construir objeto — */
+  const tipo=document.querySelector('#tipo-grupo .pill.on');
+  const servicios=Array.from(document.querySelectorAll('#svc-grupo .pill.on')).map(p=>p.textContent.trim());
+  const edades=Array.from(document.querySelectorAll('.edad-input')).map(i=>i.value||'?');
+  const folio=genFolio();
+
+  const row={
+    folio,
+    status:           'pending',
+    nombre:           document.getElementById('nombre').value.trim(),
+    email:            document.getElementById('email').value.trim(),
+    tel:              document.getElementById('tel').value.trim(),
+    origen:           document.getElementById('origen').value.trim(),
+    adultos,
+    ninos,
+    edades_ninos:     edades.join(', '),
+    destino:          document.getElementById('destino').value.trim(),
+    flex:             document.getElementById('flex').value,
+    fecha_salida:     document.getElementById('fecha-salida').value || null,
+    fecha_regreso:    document.getElementById('fecha-regreso').value || null,
+    noches:           parseInt(document.getElementById('noches').value)||null,
+    temporada:        document.getElementById('temporada').value,
+    tipo_viaje:       tipo ? tipo.textContent.trim() : '',
+    servicios:        servicios.join(', '),
+    hotel_cat:        document.getElementById('hotel-cat').value,
+    hotel_hab:        document.getElementById('hotel-hab').value,
+    presupuesto_rango:document.getElementById('presupuesto-rango').value,
+    presupuesto:      document.getElementById('presupuesto').value.trim(),
+    prioridad:        document.getElementById('prioridad').value,
+    especiales:       document.getElementById('especiales').value.trim(),
+    refs:             document.getElementById('refs').value.trim(),
+    notas_cliente:    document.getElementById('notas').value.trim(),
+    notas_seguimiento:[],
+  };
+
+  /* — Bloquear botón y mostrar estado — */
+  const btnSubmit=document.querySelector('.btn-submit');
+  const originalHTML=btnSubmit.innerHTML;
+  btnSubmit.disabled=true;
+  btnSubmit.innerHTML='<i class="ti ti-loader-2" style="animation:spin 1s linear infinite" aria-hidden="true"></i> Enviando…';
+
+  try {
+    /* 1 — Guardar en Supabase */
+    await sbInsert(row);
+
+    /* 2 — Enviar correo vía EmailJS (no bloqueante: si falla el correo la solicitud ya está guardada) */
+    const emailParams={
+      folio,
+      fecha:             new Date().toLocaleString('es-MX'),
+      nombre:            row.nombre,
+      email:             row.email,
+      tel:               row.tel||'—',
+      origen:            row.origen,
+      destino:           row.destino,
+      tipo_viaje:        row.tipo_viaje||'—',
+      flex:              row.flex,
+      fecha_salida:      row.fecha_salida||'—',
+      fecha_regreso:     row.fecha_regreso||'—',
+      noches:            row.noches||'—',
+      temporada:         row.temporada||'—',
+      adultos:           row.adultos,
+      ninos:             row.ninos,
+      edades_ninos:      row.edades_ninos||'—',
+      servicios:         row.servicios||'—',
+      hotel_cat:         row.hotel_cat||'—',
+      hotel_hab:         row.hotel_hab||'—',
+      presupuesto_rango: row.presupuesto_rango||'—',
+      presupuesto:       row.presupuesto||'—',
+      prioridad:         row.prioridad||'—',
+      especiales:        row.especiales||'—',
+      refs:              row.refs||'—',
+      notas_cliente:     row.notas_cliente||'—',
+    };
+    emailjs.send(CFG.emailjs.serviceId, CFG.emailjs.templateId, emailParams)
+      .catch(e=>console.warn('EmailJS warning (solicitud ya guardada en Supabase):', e));
+
+    /* 3 — Mostrar pantalla de éxito */
+    document.getElementById('form-body').style.display='none';
+    document.getElementById('folio-display').innerHTML='<span class="folio-tag">Folio: '+folio+'</span>';
+    document.getElementById('success-screen').style.display='block';
+    window.scrollTo(0,0);
+
+  } catch(err){
+    console.error('Error al guardar solicitud:', err);
+    showToast('Error al enviar: '+err.message,'error');
+    btnSubmit.disabled=false;
+    btnSubmit.innerHTML=originalHTML;
+  }
+}
+
+/* Animación spinner */
+const spinStyle=document.createElement('style');
+spinStyle.textContent='@keyframes spin{to{transform:rotate(360deg)}}';
+document.head.appendChild(spinStyle);
+
+function resetForm(){
+  document.getElementById('form-body').style.display='block';
+  document.getElementById('success-screen').style.display='none';
+  const btn=document.querySelector('.btn-submit');
+  btn.disabled=false;
+  btn.innerHTML='<i class="ti ti-send" aria-hidden="true"></i> Enviar solicitud';
+  document.querySelectorAll('input[type="text"],input[type="email"],input[type="tel"],input[type="number"],input[type="date"],textarea').forEach(el=>{if(el.closest('#view-form'))el.value='';});
+  document.querySelectorAll('select').forEach(el=>{if(el.closest('#view-form'))el.selectedIndex=0;});
+  document.querySelectorAll('.pill.on').forEach(p=>p.classList.remove('on'));
+  adultos=2; ninos=0;
+  document.getElementById('val-adultos').textContent='2';
+  document.getElementById('val-ninos').textContent='0';
+  document.getElementById('edades-wrap').style.display='none';
+  document.getElementById('hint-salida').textContent='';
+  document.getElementById('hint-regreso').textContent='';
+  document.getElementById('req-salida').style.display='none';
+  document.getElementById('req-regreso').style.display='none';
+  window.scrollTo(0,0);
+}
+
+/* ══════════════════════════════════════
+   AUTH
+══════════════════════════════════════ */
+let adminLogged=false;
+
+function doLogin(){
+  const u=document.getElementById('admin-user').value.trim();
+  const p=document.getElementById('admin-pass').value;
+  if(u===CFG.admin.user && p===CFG.admin.pass){
+    adminLogged=true;
+    document.getElementById('login-error').textContent='';
+    showView('view-admin');
+    renderList();
+  } else {
+    document.getElementById('login-error').textContent='Usuario o contraseña incorrectos.';
+  }
+}
+
+function doLogout(){
+  adminLogged=false;
+  showView('view-login');
+  document.getElementById('admin-user').value='';
+  document.getElementById('admin-pass').value='';
+  document.getElementById('admin-pass').type='password';
+  document.getElementById('pass-eye').className='ti ti-eye';
+  document.getElementById('login-error').textContent='';
+}
+
+function togglePass(){
+  const inp=document.getElementById('admin-pass');
+  const ico=document.getElementById('pass-eye');
+  if(inp.type==='password'){
+    inp.type='text'; ico.className='ti ti-eye-off';
+    document.getElementById('btn-toggle-pass').setAttribute('aria-label','Ocultar contraseña');
+  } else {
+    inp.type='password'; ico.className='ti ti-eye';
+    document.getElementById('btn-toggle-pass').setAttribute('aria-label','Mostrar contraseña');
+  }
+}
+
+/* ══════════════════════════════════════
+   ADMIN — LIST VIEW (lee de Supabase)
+══════════════════════════════════════ */
+const STATUS_LABELS={
+  pending:{label:'Pendiente',    cls:'badge-pending'},
+  process:{label:'En proceso',   cls:'badge-process'},
+  quoted: {label:'Cotizado',     cls:'badge-quoted'},
+  done:   {label:'Confirmado',   cls:'badge-done'},
+  cancel: {label:'Cancelado',    cls:'badge-cancel'},
+};
+
+function statusBadge(status){
+  const s=STATUS_LABELS[status]||{label:status,cls:'badge-pending'};
+  return `<span class="badge ${s.cls}"><span class="badge-dot"></span>${s.label}</span>`;
+}
+
+function fmtDate(iso){
+  if(!iso) return '—';
+  return new Date(iso).toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'});
+}
+
+let listFilter={q:'',status:''};
+let _cachedList=[];   /* caché local para filtrar sin re-fetch */
+
+async function renderList(){
+  document.getElementById('btn-back-list').classList.remove('visible');
+  const body=document.getElementById('admin-body');
+
+  /* Skeleton mientras carga */
+  body.innerHTML=`
+    <div style="max-width:1000px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
+        <h2 style="font-size:18px;font-weight:600">Solicitudes de cotización</h2>
+      </div>
+      <div style="text-align:center;padding:3rem;color:var(--muted)">
+        <i class="ti ti-loader-2" style="font-size:32px;animation:spin 1s linear infinite;display:block;margin-bottom:10px" aria-hidden="true"></i>
+        Cargando solicitudes…
+      </div>
+    </div>`;
+
+  try {
+    _cachedList = await sbSelect();
+  } catch(err){
+    body.innerHTML=`<div style="max-width:1000px"><div class="empty-state"><i class="ti ti-wifi-off"></i><p>Error al cargar solicitudes: ${esc(err.message)}</p></div></div>`;
+    return;
+  }
+
+  renderListFromCache();
+}
+
+function renderListFromCache(){
+  const all=_cachedList;
+  const counts={total:all.length,pending:0,process:0,done:0};
+  all.forEach(s=>{
+    if(s.status==='pending')  counts.pending++;
+    if(s.status==='process')  counts.process++;
+    if(s.status==='done'||s.status==='quoted') counts.done++;
+  });
+
+  let filtered=all.filter(s=>{
+    const q=listFilter.q.toLowerCase();
+    const matchQ=!q||(s.nombre+s.email+s.destino+s.folio).toLowerCase().includes(q);
+    const matchS=!listFilter.status||s.status===listFilter.status;
+    return matchQ&&matchS;
+  });
+
+  const body=document.getElementById('admin-body');
+  body.innerHTML=`
+    <div style="max-width:1000px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:10px">
+        <h2 style="font-size:18px;font-weight:600">Solicitudes de cotización</h2>
+        <button class="btn-save-status" onclick="renderList()" style="background:var(--muted)">
+          <i class="ti ti-refresh" aria-hidden="true"></i> Actualizar
+        </button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><p class="stat-label">Total</p><p class="stat-val">${counts.total}</p></div>
+        <div class="stat-card"><p class="stat-label">Pendientes</p><p class="stat-val s-pend">${counts.pending}</p></div>
+        <div class="stat-card"><p class="stat-label">En proceso</p><p class="stat-val s-proc">${counts.process}</p></div>
+        <div class="stat-card"><p class="stat-label">Completadas</p><p class="stat-val s-done">${counts.done}</p></div>
+      </div>
+      <div class="list-toolbar">
+        <div class="search-box">
+          <i class="ti ti-search" aria-hidden="true"></i>
+          <input type="text" placeholder="Buscar por nombre, correo, destino o folio…" value="${esc(listFilter.q)}"
+            oninput="listFilter.q=this.value;renderListFromCache()" style="font-size:13px"/>
+        </div>
+        <select class="filter-select" onchange="listFilter.status=this.value;renderListFromCache()">
+          <option value="">Todos los estados</option>
+          ${Object.entries(STATUS_LABELS).map(([k,v])=>`<option value="${k}" ${listFilter.status===k?'selected':''}>${v.label}</option>`).join('')}
+        </select>
+      </div>
+      <div class="table-wrap">
+        ${filtered.length===0?`
+          <div class="empty-state">
+            <i class="ti ti-inbox" aria-hidden="true"></i>
+            <p>No se encontraron solicitudes.</p>
+          </div>`:`
+          <table>
+            <thead>
+              <tr>
+                <th>Folio</th><th>Cliente</th><th>Destino</th>
+                <th>Viajeros</th><th>Recibida</th><th>Estado</th><th></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(s=>`
+                <tr onclick="openDetail('${esc(s.folio)}')">
+                  <td class="td-folio">${esc(s.folio)}</td>
+                  <td class="td-nombre">
+                    <div>${esc(s.nombre)}</div>
+                    <div style="font-size:12px;color:var(--muted)">${esc(s.email)}</div>
+                  </td>
+                  <td class="td-destino">${esc(s.destino)||'—'}</td>
+                  <td style="font-size:13px">${s.adultos} adulto${s.adultos!==1?'s':''} ${s.ninos>0?'+ '+s.ninos+' niño'+(s.ninos!==1?'s':''):''}</td>
+                  <td class="td-fecha">${fmtDate(s.created_at)}</td>
+                  <td>${statusBadge(s.status)}</td>
+                  <td class="td-accion"><i class="ti ti-chevron-right" style="font-size:16px;color:var(--muted)"></i></td>
+                </tr>`).join('')}
+            </tbody>
+          </table>`}
+      </div>
+    </div>`;
+}
+
+/* ══════════════════════════════════════
+   ADMIN — DETAIL VIEW
+══════════════════════════════════════ */
+function openDetail(folio){
+  document.getElementById('btn-back-list').classList.add('visible');
+  const s=_cachedList.find(x=>x.folio===folio);
+  if(s) renderDetail(s);
+}
+
+function showList(){
+  document.getElementById('btn-back-list').classList.remove('visible');
+  renderListFromCache();
+}
+
+function renderDetail(s){
+  const body=document.getElementById('admin-body');
+  const noches=s.noches?s.noches+' noche'+(s.noches!==1?'s':''):'—';
+
+  const serviciosPills=(s.servicios||'').split(',').map(sv=>sv.trim()).filter(Boolean)
+    .map(sv=>`<span class="pill-sm">${esc(sv)}</span>`).join('')
+    || '<span style="font-size:13px;color:var(--hint)">No especificado</span>';
+
+  const notas=Array.isArray(s.notas_seguimiento)?s.notas_seguimiento:[];
+  const notesHtml=notas.length
+    ? notas.map(n=>`
+        <li class="note-item">
+          <div class="note-avatar">AG</div>
+          <div class="note-body">
+            <p class="note-meta">${fmtDate(n.fecha)} · ${n.hora||''}</p>
+            <p class="note-text">${esc(n.texto)}</p>
+          </div>
+        </li>`).join('')
+    : '';
+
+  body.innerHTML=`
+    <div class="detail-wrap">
+      <div class="detail-header">
+        <div class="detail-meta">
+          <h2>${esc(s.nombre)}</h2>
+          <p>Folio: <strong>${esc(s.folio)}</strong> &nbsp;·&nbsp; Recibida: ${fmtDate(s.created_at)}</p>
+        </div>
+        <div class="detail-actions">
+          <select class="status-select" id="status-sel">
+            ${Object.entries(STATUS_LABELS).map(([k,v])=>`<option value="${k}" ${s.status===k?'selected':''}>${v.label}</option>`).join('')}
+          </select>
+          <button class="btn-save-status" onclick="saveStatus('${esc(s.folio)}')">
+            <i class="ti ti-check"></i> Guardar
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-card">
+          <div class="detail-card-title"><i class="ti ti-user"></i> Contacto</div>
+          <div class="drow"><span class="dkey">Nombre</span><span class="dval">${esc(s.nombre)}</span></div>
+          <div class="drow"><span class="dkey">Email</span><span class="dval">${esc(s.email)}</span></div>
+          <div class="drow"><span class="dkey">Teléfono</span><span class="dval">${s.tel||'—'}</span></div>
+          <div class="drow"><span class="dkey">Origen</span><span class="dval">${esc(s.origen)}</span></div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-card-title"><i class="ti ti-users"></i> Viajeros</div>
+          <div class="drow"><span class="dkey">Adultos</span><span class="dval">${s.adultos}</span></div>
+          <div class="drow"><span class="dkey">Niños</span><span class="dval">${s.ninos>0?s.ninos+' (edades: '+s.edades_ninos+')':'0'}</span></div>
+          <div class="drow"><span class="dkey">Total pax</span><span class="dval">${(parseInt(s.adultos)||0)+(parseInt(s.ninos)||0)}</span></div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-card-title"><i class="ti ti-map-pin"></i> Destino y fechas</div>
+          <div class="drow"><span class="dkey">Destino</span><span class="dval">${esc(s.destino)}</span></div>
+          <div class="drow"><span class="dkey">Salida</span><span class="dval">${s.fecha_salida?fmtDate(s.fecha_salida+'T12:00:00'):'—'}</span></div>
+          <div class="drow"><span class="dkey">Regreso</span><span class="dval">${s.fecha_regreso?fmtDate(s.fecha_regreso+'T12:00:00'):'—'}</span></div>
+          <div class="drow"><span class="dkey">Duración</span><span class="dval">${noches}</span></div>
+          <div class="drow"><span class="dkey">Flexibilidad</span><span class="dval">${s.flex||'—'}</span></div>
+          <div class="drow"><span class="dkey">Temporada</span><span class="dval">${s.temporada||'Sin preferencia'}</span></div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-card-title"><i class="ti ti-compass"></i> Tipo y servicios</div>
+          <div class="drow"><span class="dkey">Tipo de viaje</span><span class="dval">${s.tipo_viaje||'—'}</span></div>
+          <div class="drow" style="flex-direction:column;gap:6px;align-items:flex-start">
+            <span class="dkey">Servicios</span>
+            <div class="pills-display">${serviciosPills}</div>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-card-title"><i class="ti ti-building-skyscraper"></i> Hospedaje</div>
+          <div class="drow"><span class="dkey">Categoría</span><span class="dval">${s.hotel_cat||'Sin preferencia'}</span></div>
+          <div class="drow"><span class="dkey">Habitación</span><span class="dval">${s.hotel_hab||'Sin preferencia'}</span></div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-card-title"><i class="ti ti-currency-dollar"></i> Presupuesto</div>
+          <div class="drow"><span class="dkey">Rango por persona</span><span class="dval">${s.presupuesto_rango||'Sin definir'}</span></div>
+          <div class="drow"><span class="dkey">Monto indicado</span><span class="dval">${s.presupuesto||'—'}</span></div>
+          <div class="drow"><span class="dkey">Prioridad</span><span class="dval">${s.prioridad||'—'}</span></div>
+        </div>
+        ${s.especiales?`<div class="detail-card full"><div class="detail-card-title"><i class="ti ti-accessible"></i> Necesidades especiales</div><p style="font-size:13px;line-height:1.6">${esc(s.especiales)}</p></div>`:''}
+        ${s.refs?`<div class="detail-card full"><div class="detail-card-title"><i class="ti ti-star"></i> Experiencias previas</div><p style="font-size:13px;line-height:1.6">${esc(s.refs)}</p></div>`:''}
+        ${s.notas_cliente?`<div class="detail-card full"><div class="detail-card-title"><i class="ti ti-notes"></i> Comentarios del cliente</div><p style="font-size:13px;line-height:1.6">${esc(s.notas_cliente)}</p></div>`:''}
+      </div>
+
+      <div class="notes-section">
+        <div class="notes-title"><i class="ti ti-message-circle"></i> Notas de seguimiento</div>
+        <ul class="note-list" id="note-list">
+          ${notesHtml||'<li class="no-notes">Aún no hay notas de seguimiento.</li>'}
+        </ul>
+        <div class="note-form">
+          <textarea id="note-input" placeholder="Escribe una nota de seguimiento, avance o acción realizada…"></textarea>
+          <button class="btn-add-note" onclick="addNote('${esc(s.folio)}')">
+            <i class="ti ti-plus"></i> Agregar nota
+          </button>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ══════════════════════════════════════
+   ADMIN — ACCIONES (escriben a Supabase)
+══════════════════════════════════════ */
+async function saveStatus(folio){
+  const newStatus=document.getElementById('status-sel').value;
+  const btn=document.querySelector('.btn-save-status');
+  btn.disabled=true;
+  try {
+    await sbUpdate(folio,{status:newStatus});
+    /* actualizar caché local */
+    const idx=_cachedList.findIndex(x=>x.folio===folio);
+    if(idx>=0){ _cachedList[idx].status=newStatus; renderDetail(_cachedList[idx]); }
+    showToast('Estado actualizado correctamente');
+  } catch(err){
+    showToast('Error al actualizar estado: '+err.message,'error');
+    btn.disabled=false;
+  }
+}
+
+async function addNote(folio){
+  const input=document.getElementById('note-input');
+  const texto=input.value.trim();
+  if(!texto){showToast('Escribe una nota antes de agregar','error');return;}
+  const now=new Date();
+  const nota={
+    fecha: now.toISOString(),
+    hora:  now.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}),
+    texto,
+  };
+  const btn=document.querySelector('.btn-add-note');
+  btn.disabled=true;
+  try {
+    const idx=_cachedList.findIndex(x=>x.folio===folio);
+    const notas=Array.isArray(_cachedList[idx]?.notas_seguimiento)
+      ? [..._cachedList[idx].notas_seguimiento, nota]
+      : [nota];
+    await sbUpdate(folio,{notas_seguimiento:notas});
+    _cachedList[idx].notas_seguimiento=notas;
+    showToast('Nota agregada');
+    renderDetail(_cachedList[idx]);
+  } catch(err){
+    showToast('Error al guardar nota: '+err.message,'error');
+    btn.disabled=false;
+  }
+}
+
+/* ══════════════════════════════════════
+   UTILS
+══════════════════════════════════════ */
+function esc(str){
+  if(!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+let toastTimer;
+function showToast(msg,type){
+  const t=document.getElementById('toast');
+  t.innerHTML=(type==='error'
+    ?'<i class="ti ti-alert-circle"></i>'
+    :'<i class="ti ti-circle-check"></i>'
+  )+' '+msg;
+  t.style.background=type==='error'?'#C04A20':'#1C1A17';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+/* ══════════════════════════════════════
+   ROUTING — hash #admin abre el login
+══════════════════════════════════════ */
+function checkHash(){
+  if(window.location.hash==='#admin'){
+    if(adminLogged){showView('view-admin');renderListFromCache();}
+    else showView('view-login');
+  } else {
+    showView('view-form');
+  }
+}
+window.addEventListener('hashchange',checkHash);
+checkHash();
+</script>
+</body>
+</html>
